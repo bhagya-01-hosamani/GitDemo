@@ -1,0 +1,36 @@
+package utilities;
+
+import java.io.IOException;
+
+public class DataProviders {
+
+	public String [][] getData() throws IOException
+	{
+		String path=".\\TestData\\Opencart_Logindata.xlsx";  //taking xl file from testdata
+		
+		ExcelUtility xlutil=new ExcelUtility(path); //creating an object for XLUtility
+		
+		int totalrows=xlutil.getRowCount("sheet1");
+		int totalcols=xlutil.getCellCount("sheet1", 1);
+		
+		String logindata[][]=new String[totalrows][totalcols];  //created for two dimension array which can store
+		
+		for(int i=1;i<=totalrows;i++) //read the data from xl storing in two dimensional array
+			
+		{
+			for(int j=0; j<totalcols;j++)
+			{
+				
+				logindata[i-1][j]=xlutil.getCellData("sheet1", i, j);  //1,0
+				
+			}
+		}
+		return logindata;  //returning two dimension array
+		
+	}
+	//DataProvider 2
+	
+	//DataProvider 3
+	
+	//DataProvider 4
+}
